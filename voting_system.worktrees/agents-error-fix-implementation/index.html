@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat e-Gov Vote | National Portal</title>
+    <link rel="stylesheet" href="/styles.css?v=1.1">
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Glass Background Blobs & Ashoka Chakra -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="bg-emblem-wrap" aria-hidden="true">
+            <svg class="bg-ashoka-chakra" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <g id="chakra-spoke">
+                        <polygon points="100,84 98.2,48 100,13 101.8,48" fill="currentColor" />
+                        <circle cx="100" cy="13" r="2.2" fill="currentColor" />
+                    </g>
+                </defs>
+                <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="5" />
+                <circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+                <circle cx="100" cy="100" r="26" fill="rgba(6, 13, 31, 0.55)" stroke="currentColor" stroke-width="2" />
+                <use href="#chakra-spoke" transform="rotate(0 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(15 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(30 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(45 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(60 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(75 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(90 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(105 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(120 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(135 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(150 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(165 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(180 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(195 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(210 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(225 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(240 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(255 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(270 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(285 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(300 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(315 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(330 100 100)" />
+                <use href="#chakra-spoke" transform="rotate(345 100 100)" />
+            </svg>
+            <img src="/static/government_of_india_seal_1778379477620.png" class="bg-lion-emblem" alt="">
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="lang-switcher">
+                <select id="langSelect" onchange="changeLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी (Hindi)</option>
+                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                </select>
+            </div>
+            <a href="#" class="nav-brand" onclick="newVoting()">
+                <img src="/static/government_of_india_seal_1778379477620.png" class="nav-seal" alt="Seal">
+                <div class="brand-text">
+                    <div class="logo-text-group">
+                        <span class="hindi-text">भारत सरकार</span>
+                        <span class="english-text">GOVERNMENT OF INDIA</span>
+                    </div>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" onclick="showPage('voterLandingPage')" data-i18n="nav_home">Home</a>
+                <a href="#" class="nav-link" data-i18n="nav_about">About</a>
+                <a href="#" class="nav-link" onclick="showPage('adminInformationPortal')" data-i18n="nav_registry">Voter Registry</a>
+                <a href="#" class="nav-link" onclick="showPage('adminLoginPage')" data-i18n="nav_admin">Administrator</a>
+                <a href="#" class="nav-link" data-i18n="nav_security">Security</a>
+                <div id="backendStatus" class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">CONNECTING...</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notification -->
+    <div id="otpNotification" class="notification hidden">
+        <div class="notification-content">
+            <h4>SECURITY ALERT</h4>
+            <p>Your OTP is <strong id="notificationOtp"></strong>.</p>
+        </div>
+    </div>
+
+    <!-- Voter Landing Page (Hero) -->
+    <div id="voterLandingPage" class="page active">
+        <div class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text-area">
+                    <p class="hero-tag" data-i18n="hero_tag">NATIONAL E-VOTING PORTAL</p>
+                    <h1 class="hero-title" data-i18n="hero_title">EMPOWERING DEMOCRACY. <br><span>SECURING YOUR VOTE.</span></h1>
+                    <p class="hero-subtitle" data-i18n="hero_subtitle">India's official, highly secure, and accessible platform for seamless participation in elections.</p>
+                    
+                    <div class="feature-pills">
+                        <div class="pill"><span class="pill-icon">🛡️</span> <span data-i18n="pill_aadhaar">Aadhaar Verified</span></div>
+                        <div class="pill"><span class="pill-icon">🔗</span> <span data-i18n="pill_blockchain">Blockchain Security</span></div>
+                        <div class="pill"><span class="pill-icon">🌐</span> <span data-i18n="pill_access">24/7 Accessibility</span></div>
+                        <div class="pill"><span class="pill-icon">👁️</span> <span data-i18n="pill_biometric">Biometric Login</span></div>
+                    </div>
+                </div>
+
+                <div class="hero-action-area">
+                    <div class="action-card">
+                        <div class="action-card-inner">
+                            <div class="chakra-bg"></div>
+                            
+                            <div id="landingActionButtons" class="hero-actions reveal">
+                                <button class="btn btn-primary btn-shimmer hover-float" onclick="toggleHeroAction('vote')">
+                                    <span class="btn-icon">🗳️</span> <span data-i18n="btn_proceed_vote">PROCEED TO VOTE</span>
+                                </button>
+                                <button class="btn btn-outline hero-btn hover-float" onclick="showPage('adminLoginPage')">
+                                    <span class="btn-icon">📝</span> <span data-i18n="btn_voter_portal">VOTER INFORMATION PORTAL</span>
+                                </button>
+                                <button class="btn btn-secondary hover-float" onclick="openVerifyModal()">
+                                    <span class="btn-icon">🔍</span> <span data-i18n="btn_verify_receipt">VERIFY VOTE RECEIPT</span>
+                                </button>
+                            </div>
+
+                            <!-- Integrated Aadhaar Input (Initially Hidden) -->
+                            <div id="aadharInputArea" class="aadhar-input-box hidden reveal">
+                                <h3 data-i18n="aadhar_title">Voter Identity Verification</h3>
+                                <div class="input-wrapper">
+                                    <span class="field-task" data-i18n="aadhar_task">TASK: Enter 12-digit Aadhaar linked to your biometric profile</span>
+                                    <input type="text" id="voterAadhar" placeholder="XXXX XXXX XXXX" maxlength="12">
+                                </div>
+                                <form id="voterStartForm">
+                                    <button type="submit" class="btn btn-primary w-100 btn-shimmer" data-i18n="btn_identify">IDENTIFY & CONTINUE</button>
+                                </form>
+                                <button class="btn btn-link" onclick="toggleHeroAction('reset')" data-i18n="btn_back">← Back</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Live Stats Row -->
+            <div class="hero-stats-row reveal">
+                <div class="hero-stat-box">
+                    <span id="liveVoterCount" class="stat-number">0</span>
+                    <span class="stat-desc" data-i18n="stat_citizens">Registered Citizens</span>
+                </div>
+                <div class="hero-stat-box">
+                    <span id="liveVoteCount" class="stat-number">0</span>
+                    <span class="stat-desc" data-i18n="stat_votes">Votes Recorded</span>
+                </div>
+                <div class="hero-stat-box">
+                    <span id="liveTurnout" class="stat-number">0%</span>
+                    <span class="stat-desc" data-i18n="stat_turnout">Live Turnout</span>
+                </div>
+            </div>
+
+            <!-- Bottom Logo Overlay -->
+            <div class="hero-footer-logo">
+                <img src="/static/government_of_india_seal_1778379477620.png" alt="GOI Emblem">
+                <div class="logo-text-group">
+                    <span class="hindi-text">भारत सरकार</span>
+                    <span class="english-text" data-i18n="gov_india">Government of India</span>
+                </div>
+                <small data-i18n="footer_tagline">A secure national digital voting platform</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Election Selection Page -->
+    <div id="electionSelectionPage" class="page">
+        <div class="container text-center">
+            <button class="btn btn-secondary back-btn" onclick="showPage('voterLandingPage')" data-i18n="btn_back_portal">← Back to Portal</button>
+            <h1 data-i18n="election_title">Select Election Type</h1>
+            <p class="subtitle" data-i18n="election_subtitle">Please select the election you wish to participate in.</p>
+            
+            <div class="glass-card">
+                <div class="auth-grid reveal">
+                    <div class="auth-card" onclick="selectElection('mp')">
+                        <div class="auth-icon-placeholder">🏛️</div>
+                        <h3 data-i18n="el_mp_title">MP Election</h3>
+                        <p class="auth-desc" data-i18n="el_mp_desc">Member of Parliament (Lok Sabha)</p>
+                    </div>
+                    <div class="auth-card" onclick="selectElection('gram_panchayat')">
+                        <div class="auth-icon-placeholder">🏘️</div>
+                        <h3 data-i18n="el_gp_title">Gram Panchayat</h3>
+                        <p class="auth-desc" data-i18n="el_gp_desc">Village Level Governance</p>
+                    </div>
+                    <div class="auth-card" onclick="selectElection('state_assembly')">
+                        <div class="auth-icon-placeholder">🏙️</div>
+                        <h3 data-i18n="el_sa_title">State Assembly</h3>
+                        <p class="auth-desc" data-i18n="el_sa_desc">Vidhan Sabha Elections</p>
+                    </div>
+                    <div class="auth-card" onclick="selectElection('municipal')">
+                        <div class="auth-icon-placeholder">🏢</div>
+                        <h3 data-i18n="el_mc_title">Municipal Corp</h3>
+                        <p class="auth-desc" data-i18n="el_mc_desc">City Level Governance</p>
+                    </div>
+                    <div class="auth-card" onclick="selectElection('other')">
+                        <div class="auth-icon-placeholder">🗳️</div>
+                        <h3 data-i18n="el_other_title">Other Elections</h3>
+                        <p class="auth-desc" data-i18n="el_other_desc">Bye-polls & Specialized Voting</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Selection Page -->
+    <div id="authSelectionPage" class="page">
+        <div class="container auth-container">
+            <button class="btn btn-secondary back-btn" onclick="showPage('voterLandingPage')" data-i18n="btn_back_portal">← Back to Portal</button>
+            <h1 data-i18n="auth_title">Identity Verification</h1>
+            <p class="subtitle" data-i18n="auth_subtitle">Choose a secure method to verify your identity before casting your vote.</p>
+            
+            <div class="glass-card">
+                <div class="auth-grid reveal">
+                    <div class="auth-card" onclick="selectAuth('otp')">
+                        <div class="auth-icon-placeholder">📱</div>
+                        <h3 data-i18n="auth_otp_title">Secure OTP</h3>
+                        <p class="auth-desc" data-i18n="auth_otp_desc">Sent to registered mobile</p>
+                    </div>
+                    <div class="auth-card" onclick="selectAuth('face')">
+                        <div class="auth-icon-placeholder">👤</div>
+                        <h3 data-i18n="auth_face_title">Biometric Face ID</h3>
+                        <p class="auth-desc" data-i18n="auth_face_desc">AI-Powered Identity Match</p>
+                    </div>
+                    <div class="auth-card" onclick="selectAuth('fingerprint')">
+                        <div class="auth-icon-placeholder">👆</div>
+                        <h3 data-i18n="auth_fp_title">Fingerprint</h3>
+                        <p class="auth-desc" data-i18n="auth_fp_desc">Hardware sensor</p>
+                    </div>
+                    <div class="auth-card" onclick="selectAuth('eye')">
+                        <div class="auth-icon-placeholder">👁️</div>
+                        <h3 data-i18n="auth_eye_title">Iris Scan</h3>
+                        <p class="auth-desc" data-i18n="auth_eye_desc">Military grade security</p>
+                    </div>
+                </div>
+            </div>
+            <div id="authContent" class="hidden">
+                <div class="glass-card hidden" id="otpSection">
+                    <h3 data-i18n="otp_verify_title">Verify Mobile OTP</h3>
+                    <p><span data-i18n="otp_sent_prefix">Enter the code sent to your registered mobile ending in</span> <span id="voterPhoneLast4"></span></p>
+                    <div class="input-wrapper">
+                        <span class="field-task" data-i18n="otp_task">TASK: Input the 6-digit secure code received on your device</span>
+                        <input type="text" id="voterOtp" placeholder="6-digit OTP" maxlength="6">
+                    </div>
+                    <button class="btn btn-primary btn-shimmer" onclick="verifyVoterOtp()" data-i18n="btn_verify_proceed">Verify & Proceed</button>
+                </div>
+                <div class="glass-card hidden" id="faceSection">
+                    <h3 data-i18n="face_check_title">Official Biometric Check</h3>
+                    <div class="bio-rules-bar" id="authBioRules">
+                        <span class="bio-rule-badge" id="authRuleBg" data-i18n="bio_rule_bg">⬜ White / Plain Background</span>
+                        <span class="bio-rule-badge" id="authRuleEye" data-i18n="bio_rule_eye">👁️ Eyes Open</span>
+                        <span class="bio-rule-badge" id="authRuleAcc" data-i18n="bio_rule_acc">🚫 No Specs / Mask</span>
+                    </div>
+                    <div class="capture-box">
+                        <video id="cameraFeed" autoplay playsinline muted></video>
+                        <div class="scanner-line"></div>
+                    </div>
+                    <p id="faceStatus">Initializing camera...</p>
+                    <button class="btn btn-secondary" onclick="cancelScanning()" data-i18n="btn_cancel">Cancel</button>
+                </div>
+                <div id="fingerprintSection" class="hidden glass-card">
+                    <h3 data-i18n="fp_title">Fingerprint Verification</h3>
+                    <p id="fingerprintStatus">Connecting to device...</p>
+                </div>
+                <div id="eyeSection" class="hidden glass-card">
+                    <h3 data-i18n="eye_title">Iris Verification</h3>
+                    <p id="eyeStatus">Align eyes with scanner...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Candidate Page -->
+    <div id="candidatePage" class="page">
+        <div class="container text-center">
+            <h1 data-i18n="cast_vote_title">Cast Your Vote</h1>
+            <p id="electionTitleDisplay" class="gold-text" style="font-weight: 700; letter-spacing: 2px; margin-bottom: 0.5rem;"></p>
+            <p class="subtitle" data-i18n="cast_vote_subtitle">Select your representative carefully. Your choice is private and secure.</p>
+            <div id="candidateGrid" class="candidate-grid reveal">
+                <!-- Dynamic Content -->
+            </div>
+            <button id="confirmVoteBtn" class="btn btn-primary confirm-btn" onclick="proceedToDetails()" disabled data-i18n="btn_review_selection">
+                Review Selection Details
+            </button>
+        </div>
+    </div>
+
+    <!-- Details Page -->
+    <div id="detailsPage" class="page">
+        <div class="container detail-container">
+            <div class="glass-card">
+                <button class="btn btn-secondary back-btn" onclick="showPage('candidatePage')" data-i18n="btn_back_ballot">← Back to Ballot</button>
+                <div class="candidate-header">
+                    <img id="candidateImage" class="candidate-detail-img">
+                    <div class="candidate-info">
+                        <h2 id="candidateName"></h2>
+                        <p id="partyName" class="party-text"></p>
+                    </div>
+                </div>
+                <div id="detailsContent" class="details-body">
+                    <div class="detail-section">
+                        <h3 data-i18n="manifesto_title">Manifesto & Background</h3>
+                        <p id="background"></p>
+                    </div>
+                </div>
+                <button class="btn btn-primary w-100" onclick="proceedToConfirmation()" data-i18n="btn_confirm_cast">Confirm & Cast Vote Securely</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Page -->
+    <div id="confirmationPage" class="page">
+        <div class="container text-center success-container">
+            <div class="glass-card success-card reveal">
+                <div class="success-icon">📜</div>
+                <h1 data-i18n="vote_recorded_title">Vote Recorded</h1>
+                <p class="subtitle" data-i18n="vote_recorded_sub">Your voice has been securely registered on the digital ledger.</p>
+                <div id="receipt" class="receipt-card">
+                    <div class="receipt-header">OFFICIAL VOTE RECEIPT</div>
+                    <div class="receipt-row"><span data-i18n="receipt_id_label">Receipt ID:</span><span id="voterId" class="receipt-value gold-text"></span></div>
+                    <div class="receipt-row"><span data-i18n="receipt_candidate_label">Candidate:</span><span id="receiptCandidate" class="receipt-value"></span></div>
+                    <div class="receipt-row"><span data-i18n="receipt_time_label">Timestamp:</span><span id="voteTime" class="receipt-value"></span></div>
+                    <div class="receipt-divider"></div>
+                    <div class="receipt-hash"><p data-i18n="receipt_hash_label">Digital Signature (SHA-256):</p><span id="voteHash"></span></div>
+                </div>
+                <button class="btn btn-primary w-100" onclick="newVoting()" data-i18n="btn_exit_home">Exit & Return to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Pages -->
+    <div id="adminLoginPage" class="page">
+        <div class="container text-center">
+            <button class="btn btn-secondary back-btn" onclick="showPage('voterLandingPage')" data-i18n="btn_public_portal">← Public Portal</button>
+            <div class="glass-card" style="max-width: 500px; margin: 0 auto;">
+                <h2 data-i18n="admin_login_title">Administrator Login</h2>
+                <p class="subtitle" style="margin-bottom: 2rem;" data-i18n="admin_login_sub">Secure access for election administrators only.</p>
+                <form id="adminLoginForm">
+                    <div class="input-group">
+                        <label data-i18n="admin_user_label">Officer Username</label>
+                        <div class="input-wrapper">
+                            <span class="field-task" data-i18n="admin_user_task">TASK: Authorized election official identifier</span>
+                            <input type="text" id="adminUser" placeholder="Enter username" data-i18n="admin_user_ph" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label data-i18n="admin_pass_label">Security Password</label>
+                        <div class="input-wrapper">
+                            <span class="field-task" data-i18n="admin_pass_task">TASK: Secure cryptographic key for portal access</span>
+                            <input type="password" id="adminPass" placeholder="Enter password" data-i18n="admin_pass_ph" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 btn-shimmer glow-on-hover" data-i18n="btn_authorize">Authorize Access</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminDashboard" class="page">
+        <div class="container">
+            <div class="admin-header">
+                <button class="btn btn-secondary back-btn" onclick="adminLogout()" data-i18n="btn_logout">← Logout</button>
+                <div class="admin-nav-cards">
+                    <div class="nav-card active" data-i18n="tab_enrollment">Biometric Enrollment</div>
+                    <div class="nav-card" onclick="showPage('adminInformationPortal')" data-i18n="tab_info_portal">Information Portal</div>
+                </div>
+            </div>
+            <div class="glass-card reveal">
+                <h2 data-i18n="reg_title">New Biometric Enrollment</h2>
+                <div id="regStep1">
+                    <form id="registerForm" class="admin-grid">
+                        <div class="form-section">
+                            <div class="input-group">
+                                <label data-i18n="reg_name_label">Full Name (as per Aadhaar)</label>
+                                <div class="input-wrapper">
+                                    <span class="field-task" data-i18n="reg_name_task">TASK: Enter legal name for voter registry</span>
+                                    <input type="text" id="regName" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label data-i18n="reg_aadhar_label">Aadhaar Number</label>
+                                <div class="input-wrapper">
+                                    <span class="field-task" data-i18n="reg_aadhar_task">TASK: Link UIDAI records to portal profile</span>
+                                    <input type="text" id="regAadhar" maxlength="12" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label data-i18n="reg_phone_label">Mobile Number</label>
+                                <div class="input-wrapper">
+                                    <span class="field-task" data-i18n="reg_phone_task">TASK: Primary contact for two-factor authentication</span>
+                                    <input type="text" id="regPhone" required>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary w-100 btn-shimmer" onclick="proceedToRegBiometrics()" data-i18n="btn_next_bio">Next: Enrollment Options ➔</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="regBiometricStep" class="hidden">
+                    <div class="auth-grid">
+                        <div class="auth-card" onclick="startRegFaceCapture()">
+                            <div class="auth-icon-placeholder">👤</div>
+                            <h3 data-i18n="reg_face_title">Face Enrollment</h3>
+                            <p class="auth-desc" data-i18n="reg_face_desc">Capture facial biometric</p>
+                        </div>
+                        <div class="auth-card" onclick="simulateFingerprintReg()">
+                            <div class="auth-icon-placeholder">👆</div>
+                            <h3 data-i18n="reg_fp_title">Fingerprint Bind</h3>
+                            <p class="auth-desc" data-i18n="reg_fp_desc">Register hardware sensor</p>
+                        </div>
+                        <div class="auth-card" onclick="showRegOtpStep()">
+                            <div class="auth-icon-placeholder">📱</div>
+                            <h3 data-i18n="reg_otp_title">OTP Verification</h3>
+                            <p class="auth-desc" data-i18n="reg_otp_desc">Final mobile binding</p>
+                        </div>
+                    </div>
+
+                    <!-- Face Section (Dynamic) -->
+                    <div id="regFaceArea" class="hidden biometric-section" style="margin-top: 2rem;">
+                        <div class="bio-rules-bar" id="regBioRules">
+                            <span class="bio-rule-badge" id="regRuleBg" data-i18n="bio_rule_bg">⬜ White / Plain Background</span>
+                            <span class="bio-rule-badge" id="regRuleEye" data-i18n="bio_rule_eye">👁️ Eyes Open</span>
+                            <span class="bio-rule-badge" id="regRuleAcc" data-i18n="bio_rule_acc">🚫 No Specs / Mask</span>
+                        </div>
+                        <div class="capture-box">
+                            <video id="regCamera" autoplay playsinline muted></video>
+                            <div class="scanner-line"></div>
+                        </div>
+                        <p id="regStatus" class="status-text">Ready for Face Scan</p>
+                        <button type="button" class="btn btn-secondary w-100" onclick="lookupByFace()" data-i18n="btn_analyze_face">Analyze & Identify Face</button>
+                    </div>
+
+                    <!-- Registration OTP (Dynamic) -->
+                    <div id="regOtpArea" class="hidden glass-card" style="margin-top: 2rem; border-color: var(--primary-gold);">
+                        <h3 data-i18n="reg_mobile_verify">Mobile Verification</h3>
+                        <p data-i18n="reg_mobile_sent">A verification code has been sent to your mobile.</p>
+                        <div class="input-wrapper">
+                            <input type="text" id="regOtpInput" placeholder="Enter 6-digit code">
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="verifyRegOtp()" data-i18n="btn_verify_bind">Verify & Complete Binding</button>
+                    </div>
+
+                    <button type="button" class="btn btn-primary w-100 btn-shimmer" id="regSubmitBtn" disabled style="margin-top: 2rem;" onclick="finalizeRegistration()" data-i18n="btn_confirm_register">Confirm & Register Voter</button>
+                    <button type="button" class="btn btn-text w-100" onclick="resetRegSteps()" data-i18n="btn_back_details">Back to Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminInformationPortal" class="page">
+        <div class="container">
+            <div class="admin-header">
+                <button class="btn btn-secondary back-btn" onclick="showPage('adminDashboard')" data-i18n="btn_back_enrollment">← Back to Enrollment</button>
+                <div class="admin-nav-cards">
+                    <div class="nav-card" onclick="showPage('adminDashboard')" data-i18n="tab_voter_reg">Voter Registration</div>
+                    <div class="nav-card active" data-i18n="tab_info_portal">Information Portal</div>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-value" id="totalVoters">0</div><div class="stat-label" data-i18n="stat_citizens">Registered Citizens</div></div>
+                <div class="stat-item"><div class="stat-value" id="totalVotes">0</div><div class="stat-label" data-i18n="stat_votes_casted">Votes Casted</div></div>
+                <div class="stat-item"><div class="stat-value" id="ledgerIntegrityStatus">CHECKING...</div><div class="stat-label" data-i18n="stat_ledger_integrity">Ledger Integrity</div></div>
+            </div>
+            <div class="glass-card" style="margin-bottom: 2rem;">
+                <h2 data-i18n="analytics_title">Live Party Analytics</h2>
+                <div id="partyAnalyticsBars" style="margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem;"></div>
+            </div>
+            <div class="glass-card">
+                <h2 data-i18n="registry_title">Verified Voter Registry</h2>
+                <div class="data-table-wrapper">
+                    <table class="data-table">
+                        <thead><tr><th data-i18n="th_identity">Identity</th><th data-i18n="th_name">Name</th><th data-i18n="th_aadhaar">Aadhaar</th><th data-i18n="th_mobile">Mobile</th><th data-i18n="th_status">Status</th><th data-i18n="th_actions">Actions</th></tr></thead>
+                        <tbody id="votersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p data-i18n="footer_copy">&copy; 2026 Bharat Gov Vote. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#" data-i18n="footer_privacy">Privacy Policy</a>
+                <a href="#" data-i18n="footer_terms">Terms of Service</a>
+                <a href="#" data-i18n="footer_security">Security</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="verifyReceiptModal" class="modal-overlay hidden">
+        <div class="glass-card modal-content text-center" style="max-width: 460px; padding: 2rem;">
+            <h3 style="color: var(--primary-gold); margin-bottom: 0.75rem;" data-i18n="verify_modal_title">Verify Vote Receipt</h3>
+            <p style="margin-bottom: 1.25rem; font-size: 0.9rem; color: var(--text-muted);" data-i18n="verify_modal_sub">Enter your Receipt ID (VID...) or SHA-256 Vote Hash to verify inclusion on the tamper-evident ledger.</p>
+            <div class="input-wrapper" style="margin-bottom: 1rem;">
+                <input type="text" id="verifyReceiptInput" placeholder="VID... or SHA-256 hash">
+            </div>
+            <div id="verifyReceiptResult" class="hidden" style="margin-bottom: 1rem; text-align: left; font-size: 0.85rem; padding: 0.9rem; border-radius: 12px; background: rgba(255,255,255,0.05);"></div>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <button class="btn btn-primary" onclick="submitVerifyReceipt()" data-i18n="btn_verify_now">Verify on Ledger</button>
+                <button class="btn btn-secondary" onclick="closeVerifyModal()" data-i18n="btn_cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="downloadModal" class="modal-overlay hidden">
+        <div class="glass-card modal-content text-center" style="max-width: 400px; padding: 2rem;">
+            <h3 style="color: var(--primary-gold); margin-bottom: 1rem;" data-i18n="dl_title">Download Voter Identity</h3>
+            <p style="margin-bottom: 2rem; font-size: 0.9rem; color: var(--text-muted);" data-i18n="dl_sub">Please select the format you wish to download your official Voter Identity.</p>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <button class="btn btn-primary" onclick="triggerDownload('pdf')">
+                    <span class="btn-icon">📄</span> <span data-i18n="dl_pdf">Official Document (PDF)</span>
+                </button>
+                <button class="btn btn-outline" onclick="triggerDownload('card')">
+                    <span class="btn-icon">💳</span> <span data-i18n="dl_card">Smart Card (PNG)</span>
+                </button>
+                <button class="btn btn-secondary" style="margin-top: 1rem;" onclick="closeDownloadModal()" data-i18n="btn_cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/script.js?v=1.1"></script>
+</body>
+</html>
